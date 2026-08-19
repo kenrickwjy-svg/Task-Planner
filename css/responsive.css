@@ -1,0 +1,61 @@
+/* =====================================================================
+   RESPONSIVE.CSS
+   Prioritas utama: iPhone (mobile-first, dibangun di style.css).
+   File ini menambah penyesuaian untuk layar lebih besar (tablet/desktop)
+   agar tetap nyaman dipakai walau bukan target utama.
+   ===================================================================== */
+
+/* Small phones (iPhone SE dsb.) — perketat spacing */
+@media (max-width: 360px) {
+  .page { padding: 16px 14px 28px; }
+  .stat-grid { gap: 8px; }
+  .greeting { font-size: 1.35rem; }
+}
+
+/* Tablet & desktop — beri "frame" seperti app di tengah layar,
+   supaya tidak terlihat seperti website desktop yang dipaksa lebar. */
+@media (min-width: 601px) {
+  body {
+    background: linear-gradient(180deg, #E8DED4, #DCD0C6);
+    display: flex;
+    justify-content: center;
+  }
+
+  [data-theme="dark"] body {
+    background: linear-gradient(180deg, #14111a, #1c1720);
+  }
+
+  #app {
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    background: var(--color-bg);
+    min-height: 100vh;
+  }
+
+  .bottom-nav { box-shadow: -1px 0 0 var(--color-border), 1px 0 0 var(--color-border), var(--shadow-nav); }
+}
+
+/* Landscape iPhone — nav lebih ramping agar tidak makan layar */
+@media (max-height: 420px) and (orientation: landscape) {
+  :root { --nav-height: 52px; }
+  .nav-item { font-size: 0.6rem; }
+  .nav-item .nav-icon { font-size: 1.1rem; }
+}
+
+/* Larger screens: allow calendar grid & stat grid a touch more breathing room */
+@media (min-width: 420px) {
+  .stat-card { padding: 16px; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Print (in case of exporting a task list) */
+@media print {
+  .bottom-nav, .fab { display: none !important; }
+}
